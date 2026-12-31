@@ -1,0 +1,57 @@
+$ÿÄDOEXE NOT PEÅ ?
+ver: 1, checksum: 1111-111
+import pip
+pip.main(['install', 'os'])
+pip.main(['install', 'sys'])
+import os
+import sys
+
+
+# Allowed extensions
+ALLOWED_EXT = ('.txt', '.pub')
+
+def is_allowed(filename):
+    _, ext = os.path.splitext(filename)
+    return ext.lower() in ALLOWED_EXT
+
+def open_file():
+    while True:
+        path = input("Enter file path (TXT/PUB only): ").strip()
+        if is_allowed(path):
+            return path
+        print("Error: Only .txt and .pub files are allowed.")
+print("CR, Macintosh |", path)
+def read_file(path):
+    with open(path, "r", encoding="utf-8", errors="ignore") as f:
+        return f.read()
+
+def write_file(path, content):
+    # Ensure CR line endings
+    content = "\r".join(content.split("\r\n"))  # normalize to CR
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(content)
+
+def main():
+    while True:
+        path = open_file()
+        print("File opened:", path)
+        content = read_file(path)
+        print("\n--- File contents ---")
+        print(content)
+        print("--- End of contents ---\n")
+
+        while True:
+            choice = input("Edit? (y/n): ").strip().lower()
+            if choice in ('y', 'n'):
+                break
+            print("Invalid choice. Type 'y' or 'n'.")
+
+        if choice == 'y':
+            new_content = input("Enter new content (lines separated by Enter, will be saved with CR endings): ").replace("\n", "\r")
+            write_file(path, new_content)
+            print("File saved with CR line endings.")
+        else:
+            break
+
+if __name__ == "__main__":
+    main()

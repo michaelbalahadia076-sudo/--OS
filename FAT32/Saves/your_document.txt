@@ -1,0 +1,3 @@
+END
+don't delete END, because this is your document, the CPU might just break by assembling the non-assembly document.
+Write a new document in this txt file, your_document.txt is a default human-readable notebook for you.

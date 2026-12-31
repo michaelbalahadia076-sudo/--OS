@@ -1,0 +1,60 @@
+$ÿÄDOEXE NOT PEÅ ?
+ver: 1, checksum: 1111-111
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define MAX_TABS 10
+#define MAX_URL_LEN 256
+
+typedef struct Page {
+    char url[MAX_URL_LEN];
+} Page;
+
+typedef struct Tab {
+    int id;
+    Page currentPage;
+    struct Tab *next, *prev;
+} Tab;
+
+static Tab *tabs[MAX_TABS];
+static int tabCount = 0;
+static int currentTabId = 0;
+
+void new_tab(void) {
+    if (tabCount >= MAX_TABS) {
+        printf("No more tabs available.\n");
+        return;
+    }
+    Tab *t = malloc(sizeof(Tab));
+    t->id = tabCount;
+    t->next = t->prev = NULL;
+    t->currentPage.url[0] = '\0';
+    if (tabCount > 0) {
+        tabs[tabCount-1]->next = t;
+        t->prev = tabs[tabCount-1];
+    }
+    tabs[tabCount] = t;
+    tabCount++;
+    currentTabId = t->id;
+    printf("New tab %d created.\n", t->id);
+}
+
+void open_page(char *url) {
+    Tab *t = tabs[currentTabId];
+    strncpy(t->currentPage.url, url, MAX_URL_LEN-1);
+    printf("Opened page: %s\n", t->currentPage.url);
+}
+
+void print_tabs(void) {
+    for (int i = 0; i < tabCount; i++) {
+        printf("Tab %d: %s\n", tabs[i]->id, tabs[i]->currentPage.url);
+    }
+}
+
+int main(void) {
+    printf("Dynamic Browser (Default URL: https://h84d6x.mimo.run)\n");
+    open_page("https://h84d6x.mimo.run");
+    print_tabs();
+    return 0;
+}

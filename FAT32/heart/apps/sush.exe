@@ -1,0 +1,14 @@
+$ÿÄDOEXE NOT PEÅ ?
+ver: 1, checksum: 1111-111
+#  i n c l u d e  < s t d i o . h >
+i n t  m a i n ( )  {
+p r i n t f ( "  > _ / n " )
+i n t  d e l ( )  {
+s y s t e m ( d e l )
+}
+i n t  n e o f e t c h ( ) {
+p r i n t f ( " \/ a r c h i t e c t u r e : n a 6 5 / n " )
+p r i n t f ( " || k e r n e l : n a n y c o n 1 / n " )
+}
+i f ( /  = = =  c m d ( / * )
+}
